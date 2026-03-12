@@ -63,6 +63,7 @@ class CategorieController extends Controller
                 ->with('error', 'Le nom saisi ne correspond pas. La suppression a été annulée.');
         }
 
+        $category->products()->delete();
         $category->delete();
 
         return redirect()->route('categories.liste')

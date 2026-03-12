@@ -18,12 +18,12 @@ class AccueilController extends Controller
         $dateDebut = Carbon::parse($dateDebutInput)->startOfDay();
         $dateFin   = Carbon::parse($dateFinInput)->endOfDay();
 
-        $ventesJour = Vente::whereDate('date_vente', Carbon::today())
-            ->sum('montant_total');
-
         $chiffreAffaires = Vente::whereDate('date_vente', '>=', $dateDebutInput)
             ->whereDate('date_vente', '<=', $dateFinInput)
             ->sum('montant_total');
+
+        $jours = max(1, Carbon::parse($dateDebutInput)->diffInDays(Carbon::parse($dateFinInput)) + 1);
+        $moyenneJournaliere = $chiffreAffaires / $jours;
 
         $nombreVentes = Vente::whereDate('date_vente', '>=', $dateDebutInput)
             ->whereDate('date_vente', '<=', $dateFinInput)
@@ -54,7 +54,7 @@ class AccueilController extends Controller
             ->get();
 
         return view('ventes.accueil', compact(
-            'ventesJour',
+            'moyenneJournaliere',
             'chiffreAffaires',
             'nombreVentes',
             'ventesEvolution',

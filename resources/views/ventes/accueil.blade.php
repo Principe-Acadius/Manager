@@ -34,8 +34,8 @@
     <div style="flex: 1; min-width: 200px;">
         <div class="card">
             <div class="card-body text-center">
-                <h5 style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; font-weight: 600;">Ventes du jour</h5>
-                <h3 style="color: #14532d; font-size: 1.5rem; font-weight: 700;">{{ number_format($ventesJour, 0, ',', ' ') }} FCFA</h3>
+                <h5 style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; font-weight: 600;">Moyenne journalière</h5>
+                <h3 style="color: #14532d; font-size: 1.5rem; font-weight: 700;">{{ number_format($moyenneJournaliere, 0, ',', ' ') }} FCFA</h3>
             </div>
         </div>
     </div>
