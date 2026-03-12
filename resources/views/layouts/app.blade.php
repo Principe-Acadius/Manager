@@ -7,7 +7,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/style.css') }}?v={{ time() }}">
 
-    {{-- DataTables CSS --}}
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
 </head>
 <body>
@@ -31,24 +30,21 @@
         @yield('content')
     </div>
 
-    {{-- ✅ jQuery + DataTables JS --}}
     <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
     <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
 
     <script>
         $(document).ready(function () {
-            // ✅ Cible tous les tableaux qui ont la classe "datatable"
-            // Ajoute class="datatable" sur n'importe quel tableau pour l'activer
+            
             $('.datatable').DataTable({
                 language: { url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/fr-FR.json' },
                 pageLength: 10,
-                order: [] // pas de tri automatique au chargement
+                order: [] 
             });
         });
     </script>
 
-    {{-- ✅ Toasts — affichés une seule fois, en bas à droite --}}
-    <div style="position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 9999; display: flex; flex-direction: column; gap: 0.75rem;">
+    <div style="position: fixed; top: 1.5rem; right: 1.5rem; z-index: 9999; display: flex; flex-direction: column; gap: 0.75rem;">
 
         @if(session('success'))
         <div class="toast-msg" style="display: flex; align-items: center; gap: 0.75rem; background: #166534; color: #fff; padding: 1rem 1.25rem; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); min-width: 280px; max-width: 400px;">
@@ -68,7 +64,6 @@
 
     </div>
 
-    {{-- ✅ Disparition automatique après 4 secondes --}}
     <script>
         document.querySelectorAll('.toast-msg').forEach(function (toast) {
             setTimeout(function () {

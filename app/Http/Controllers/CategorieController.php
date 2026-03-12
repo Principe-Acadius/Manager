@@ -54,18 +54,19 @@ class CategorieController extends Controller
         return redirect()->route('categories.liste')->with('success', 'Catégorie modifiée avec succès.');
     }
 
-    public function destroy(Category $category)
+    public function destroy(Request $request, Category $category)
     {
-        if ($category->products()->count() > 0) {
+        $expectedName = $category->nom_categorie;
+
+        if ($request->input('confirm_name') !== $expectedName) {
             return redirect()->route('categories.liste')
-                ->with('error', 'Impossible de supprimer "' . $category->nom_categorie . '" : elle contient ' . $category->products()->count() . ' produit(s).');
+                ->with('error', 'Le nom saisi ne correspond pas. La suppression a été annulée.');
         }
 
-        $nom = $category->nom_categorie; 
         $category->delete();
 
         return redirect()->route('categories.liste')
-            ->with('success', 'La catégorie "' . $nom . '" a été supprimée avec succès.');
+            ->with('success', 'La catégorie "' . $expectedName . '" et ses éventuels produits ont été supprimés avec succès.');
     }
 
 }
