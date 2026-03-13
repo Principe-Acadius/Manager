@@ -2,9 +2,92 @@
 
 @section('title', 'Rapport des ventes - AppStock')
 
+@push('styles')
+<style>
+    
+    div.dataTables_wrapper div.dataTables_paginate {
+        margin-top: 1rem;
+        text-align: right;
+    }
+
+    div.dataTables_wrapper div.dataTables_paginate span .paginate_button,
+    div.dataTables_wrapper div.dataTables_paginate .paginate_button {
+        display: inline-block !important;
+        min-width: 36px !important;
+        padding: 0.4rem 0.75rem !important;
+        margin: 0 2px !important;
+        border: 1px solid #e2e8f0 !important;
+        border-radius: 6px !important;
+        background: #ffffff !important;
+        color: #374151 !important;
+        cursor: pointer !important;
+        font-size: 0.85rem !important;
+        font-weight: 500 !important;
+        text-align: center !important;
+        text-decoration: none !important;
+        line-height: 1.5 !important;
+        box-shadow: none !important;
+        transition: background 0.15s, border-color 0.15s;
+    }
+
+    /* Hover */
+    div.dataTables_wrapper div.dataTables_paginate span .paginate_button:hover,
+    div.dataTables_wrapper div.dataTables_paginate .paginate_button:hover {
+        background: #f1f5f9 !important;
+        border-color: #cbd5e1 !important;
+        color: #1e293b !important;
+    }
+
+    div.dataTables_wrapper div.dataTables_paginate span .paginate_button.current,
+    div.dataTables_wrapper div.dataTables_paginate .paginate_button.current,
+    div.dataTables_wrapper div.dataTables_paginate span .paginate_button.current:hover,
+    div.dataTables_wrapper div.dataTables_paginate .paginate_button.current:hover {
+        background: #3b82f6 !important;
+        border-color: #3b82f6 !important;
+        color: #ffffff !important;
+        font-weight: 700 !important;
+    }
+
+    /* Désactivé */
+    div.dataTables_wrapper div.dataTables_paginate .paginate_button.disabled,
+    div.dataTables_wrapper div.dataTables_paginate .paginate_button.disabled:hover {
+        background: #f8fafc !important;
+        border-color: #e2e8f0 !important;
+        color: #b0b8c1 !important;
+        cursor: not-allowed !important;
+        opacity: 0.6 !important;
+    }
+
+    div.dataTables_wrapper div.dataTables_info {
+        font-size: 0.85rem;
+        color: #6b7280;
+        padding-top: 0.75rem;
+    }
+
+    div.dataTables_wrapper div.dataTables_length label {
+        font-size: 0.85rem;
+        color: #6b7280;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    div.dataTables_wrapper div.dataTables_length select {
+        padding: 0.3rem 0.6rem;
+        border: 1px solid #e2e8f0 !important;
+        border-radius: 6px !important;
+        font-size: 0.85rem;
+        background: #fff;
+        color: #374151;
+        outline: none;
+    }
+</style>
+@endpush
+
 @section('content')
 <div class="card">
     <h1 class="mb-4">Rapport d'Activité</h1>
+
     <form method="GET" action="{{ route('ventes.rapport') }}" class="mb-4" style="background: #f8fafc; padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--border-light); display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-end;">
         <div style="flex: 1; min-width: 180px;">
             <label class="form-label" style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: var(--text-muted);">Date de début</label>
@@ -98,17 +181,30 @@
 @push('scripts')
 <script>
     $('#venteTable').DataTable({
-        paging: true,
-        searching: false, 
-        ordering: true,
+        paging:     true,
+        searching:  false,
+        ordering:   true,
         pageLength: 15,
         lengthMenu: [10, 15, 25, 50],
-        language: {
-            url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/fr-FR.json'
-        },
         columnDefs: [
-            { orderable: false, targets: 0 } 
-        ]
+            { orderable: false, targets: 0 }
+        ],
+        language: {
+            emptyTable:     "Aucune donnée disponible",
+            info:           "Affichage de _START_ à _END_ sur _TOTAL_ entrées",
+            infoEmpty:      "Affichage de 0 à 0 sur 0 entrée",
+            infoFiltered:   "(filtré de _MAX_ entrées au total)",
+            lengthMenu:     "Afficher _MENU_ entrées",
+            loadingRecords: "Chargement...",
+            processing:     "Traitement...",
+            zeroRecords:    "Aucun résultat trouvé",
+            paginate: {
+                first:    "«",
+                last:     "»",
+                next:     "Suivant →",
+                previous: "← Précédent"
+            }
+        }
     });
 </script>
 @endpush

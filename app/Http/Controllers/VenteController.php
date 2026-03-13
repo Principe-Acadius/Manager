@@ -87,7 +87,7 @@ class VenteController extends Controller
         $ventesDetails = $query
             ->select('ventes.*', 'products.nom_produit as produit', 'categories.nom_categorie as categorie', 'products.quantite_stock as stock')
             ->orderBy('ventes.date_vente', 'desc')
-            ->paginate(10);
+            ->get(10);
 
         return view('ventes.rapport', compact(
             'ventesDetails',
