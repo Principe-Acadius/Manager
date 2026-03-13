@@ -99,7 +99,7 @@
 <script>
     $('#venteTable').DataTable({
         paging: true,
-        searching: false, // La recherche est déjà gérée côté serveur via le formulaire
+        searching: false, 
         ordering: true,
         pageLength: 15,
         lengthMenu: [10, 15, 25, 50],
@@ -107,7 +107,7 @@
             url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/fr-FR.json'
         },
         columnDefs: [
-            { orderable: false, targets: 0 } // Désactive le tri sur la colonne #
+            { orderable: false, targets: 0 } 
         ]
     });
 </script>
