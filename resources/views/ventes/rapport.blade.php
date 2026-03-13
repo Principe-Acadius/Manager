@@ -42,13 +42,14 @@
             <span style="font-size: 1.5rem; font-weight: 700; color: #713f12;">{{ number_format($totalMontant, 0, ',', ' ') }} FCFA</span>
         </div>
     </div>
+
     <div>
         <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap;">
             <h2 style="font-size: 1.25rem; margin: 0; color: var(--text-muted);">Journal Détaillé des Ventes</h2>
             <a href="{{ route('ventes.exportPdf', request()->all()) }}" class="btn btn-danger">Exporter en PDF</a>
         </div>
         <div class="table-wrapper">
-            <table class="datatable">
+            <table id="venteTable" class="datatable">
                 <thead>
                     <tr>
                         <th style="width: 40px; text-align: center;">#</th>
@@ -61,12 +62,11 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @forelse($ventesDetails as $vente)
+                    @forelse($ventesDetails as $index => $vente)
                         <tr>
                             <td style="text-align: center; color: var(--text-muted); font-size: 0.8rem; font-weight: 600;">
-                                {{ $ventesDetails->firstItem() + $loop->index }}
+                                {{ $index + 1 }}
                             </td>
-        
                             <td style="font-size: 0.85rem; color: var(--text-muted); font-weight: 500;">
                                 {{ \Carbon\Carbon::parse($vente->date_vente)->format('d/m/Y') }}
                             </td>
@@ -88,34 +88,29 @@
                 </tbody>
             </table>
         </div>
-
-        <div style="margin-top: 1.5rem; display: flex; justify-content: flex-end; gap: 0.5rem;">
-            @if($ventesDetails->onFirstPage())
-                <span style="padding: 0.5rem 1.1rem; border-radius: var(--radius-md); border: 1px solid var(--border-light); background: #f1f5f9; color: #adb5bd; cursor: not-allowed; font-size: 0.875rem;">
-                    ← Précédent
-                </span>
-            @else
-                <a href="{{ $ventesDetails->appends(request()->query())->previousPageUrl() }}"
-                   style="padding: 0.5rem 1.1rem; border-radius: var(--radius-md); border: 1px solid var(--border-light); background: #fff; color: var(--text-main); text-decoration: none; font-size: 0.875rem; font-weight: 500;">
-                    ← Précédent
-                </a>
-            @endif
-
-            @if($ventesDetails->hasMorePages())
-                <a href="{{ $ventesDetails->appends(request()->query())->nextPageUrl() }}"
-                   style="padding: 0.5rem 1.1rem; border-radius: var(--radius-md); border: 1px solid var(--border-light); background: #fff; color: var(--text-main); text-decoration: none; font-size: 0.875rem; font-weight: 500;">
-                    Suivant →
-                </a>
-            @else
-                <span style="padding: 0.5rem 1.1rem; border-radius: var(--radius-md); border: 1px solid var(--border-light); background: #f1f5f9; color: #adb5bd; cursor: not-allowed; font-size: 0.875rem;">
-                    Suivant →
-                </span>
-            @endif
-        </div>
     </div>
 
     <div style="margin-top: 2rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
         <a href="{{ route('ventes.ajout') }}" class="btn btn-primary">Nouvelle vente</a>
     </div>
 </div>
+
+@push('scripts')
+<script>
+    $('#venteTable').DataTable({
+        paging: true,
+        searching: false, // La recherche est déjà gérée côté serveur via le formulaire
+        ordering: true,
+        pageLength: 15,
+        lengthMenu: [10, 15, 25, 50],
+        language: {
+            url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/fr-FR.json'
+        },
+        columnDefs: [
+            { orderable: false, targets: 0 } // Désactive le tri sur la colonne #
+        ]
+    });
+</script>
+@endpush
+
 @endsection
